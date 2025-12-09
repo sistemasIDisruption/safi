@@ -1,0 +1,42 @@
+ 
+<div style="height: 86vh;background-color: rgba(43, 42, 42, 0.8);" (mouseenter)="cambioMouse(0,true)"  (mouseleave)="cambioMouse(0,false)"> 
+    <pdf-viewer  class="card-img-top" [src]="archivo.url" [original-size]="false" style="height: 100%;" [show-all]="false" (after-load-complete)="afterLoadComplete($event, archivo.url)"
+        [zoom-scale]="'page-width'" [show-all]="true" (page-rendered)="pageRendered($event, archivo.url)" [zoom]="zoom">
+    </pdf-viewer> 
+    <div *ngIf="leerMouse(0)"  
+            style="
+                background-color: rgba(116, 116, 116, 0.8);
+                position: absolute; 
+                bottom: 90px; 
+                width: 100%;
+                display: flex; /* Activar el modelo de caja flexible */
+                flex-direction: column; /* Dirección de apilamiento vertical */
+                justify-content: center; /* Centrar verticalmente */
+                align-items: center; /* Centrar horizontalmente */
+                z-index: 1;"> 
+        <div class="mb-3">
+            <button mat-icon-button (click)="cambioArchivo(false)" >
+                <mat-icon style="color: #FFF;">keyboard_arrow_left</mat-icon>
+            </button>
+            <button mat-icon-button (click)="descargarPDF()">
+                <mat-icon style="color: #FFF;">cloud_download</mat-icon>
+            </button>  
+            <button mat-icon-button (click)="addZoom()">
+                <mat-icon style="color: #FFF;">zoom_in</mat-icon>
+            </button>    
+            <button [disabled]="zoom == 1" mat-icon-button (click) = "zoom=1">
+                <mat-icon style="color: #FFF;">cancel_presentation</mat-icon>
+            </button>        
+            <button mat-icon-button (click)="minZoo()">
+                <mat-icon style="color: #FFF;">zoom_out</mat-icon>
+            </button> 
+            <button mat-icon-button  (click)="cancelar()">
+                <mat-icon style="color: #FFF;">exit_to_app</mat-icon>
+            </button> 
+            <button mat-icon-button  (click)="cambioArchivo(true)">
+                <mat-icon style="color: #FFF;">keyboard_arrow_right</mat-icon>
+            </button>
+        </div>
+    </div>
+</div> 
+  

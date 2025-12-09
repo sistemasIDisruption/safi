@@ -1,0 +1,74 @@
+<h5 style="font-size: 14px;" mat-dialog-title>{{htmlTitulo}}</h5>
+<hr class="mt-n1"/>
+<div class="mt-n4" mat-dialog-content>
+    <mat-tab-group style="font-size: 12px;" dynamicHeight mat-stretch-tabs="false" mat-align-tabs="center">
+        <mat-tab label="PERFIL">
+            <div class="example-small-box mat-elevation-z4">
+                <div style="font-size: 12px;" class="row mt-1">
+                    <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-3">
+                        <mat-form-field>
+                            <mat-label>Id perfil</mat-label>
+                            <input [disabled]="true" type="number" matInput required name="id_perfilFC" [(ngModel)]='vPerfil.id_perfil' autocomplete="off">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center">
+                        <mat-form-field>
+                            <mat-label>Descripción</mat-label>
+                            <input class="form-control" type="text" required matInput maxlength="30" name="descripcionFC" [(ngModel)]='vPerfil.descripcion' (ngModelChange)="vPerfil.descripcion = $event.toUpperCase()" autocomplete="off">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center">
+                        <mat-radio-group required name="estatusFC" layout="row" aria-labelledby="group-radio" [(ngModel)]="vPerfil.estatus">
+                            <mat-radio-button class="text-radio-button" *ngFor="let estatus of vListaEstatus" [value]="estatus" color="primary">
+                                <div style="padding-top: 10px;">{{ estatus }}</div>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+        <mat-tab label="MÓDULOS">
+            <div class="example-large-box mat-elevation-z4">
+                 <div class="row mt-3">
+                    <div class="col-md-12 mt-1">
+                        <div class="card-body pt-0">
+                            <mat-tree class="example-tree mat-elevation-z4" [dataSource]="nestedDataSource" [treeControl]="nestedTreeControl">
+                                <mat-tree-node *matTreeNodeDef="let node" matTreeNodeToggle>
+                                    <mat-checkbox style="padding-left: 20px;" [(ngModel)]="node.check" (change)="checkModuloChangeHandler($event, node)">
+                                        <div style="padding-top: 10px;">{{node.name}}</div> 
+                                    </mat-checkbox>
+                                </mat-tree-node>
+                                <mat-nested-tree-node *matTreeNodeDef="let node; when: hasNestedChild">
+                                    <div class="mat-tree-node">
+                                        <button mat-icon-button matTreeNodeToggle>
+                                            <mat-icon>
+                                                {{ nestedTreeControl.isExpanded(node) ? "expand_more": "chevron_right" }}
+                                            </mat-icon>
+                                        </button>
+                                        <mat-checkbox [(ngModel)]="node.check" (change)="checkSeccionChangeHandler($event, node)">
+                                            <div style="padding-top: 10px; color: rgb(61, 115, 207)">{{node.name}}</div> 
+                                        </mat-checkbox>
+                                    </div>
+                                    <div class="nested-node" [class.example-tree-invisible]="!nestedTreeControl.isExpanded(node)">
+                                        <ng-container matTreeNodeOutlet></ng-container>
+                                    </div>
+                                </mat-nested-tree-node>
+                            </mat-tree>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>
+<hr class="mt-n1"/>
+<div mat-dialog-actions>
+    <div class="container-fluid ">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <button mat-raised-button class="button btn-aceptar" type="button" (click)="enviar()">Aceptar</button>
+                <button mat-raised-button class="button" color="warn" type="button" (click)="cancelar()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

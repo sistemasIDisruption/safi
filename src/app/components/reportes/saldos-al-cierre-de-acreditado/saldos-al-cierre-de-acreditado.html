@@ -1,0 +1,341 @@
+<div #topElement class="contenedor">
+    <div class="container-fluid mt-3 mb-3">
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <h5 class="alert alert-info">Saldos al cierre de acreditado</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <span style="font-size: 16px;">Criterios de selección</span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-body mb-n4">
+                                                <mat-form-field style="height: 70px; font-size: 12px; width: 100%;">
+                                                    <input placeholder="Fecha" matInput #resultPickerModel="ngModel" [matDatepicker]="picker" [(ngModel)]="vInicio" disabled style="color: black;">
+                                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                                    <mat-datepicker #picker [startAt]="vInicio" disabled="false"></mat-datepicker>
+                                                </mat-form-field> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="card mt-3">
+                                            <div class="card-body">
+                                                <div #table class="mat-elevation-z8 m-12">
+                                                    <div class="table-container">
+                                                        <table mat-table [dataSource]="dataSource">
+            
+                                                            <ng-container matColumnDef="TIPOPROD">
+                                                                <th mat-header-cell *matHeaderCellDef> TIPO PRODUCTO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.TIPOPROD}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="NOMRG">
+                                                                <th mat-header-cell *matHeaderCellDef> REGION </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMRG}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="CDGCO">
+                                                                <th mat-header-cell *matHeaderCellDef> SUCURSAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CDGCO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMCO">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE SUCURSAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMCO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CDGOCPE">
+                                                                <th mat-header-cell *matHeaderCellDef> ASESOR </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CDGOCPE}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMOCPE">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE ASESOR </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMOCPE}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CDGNS">
+                                                                <th mat-header-cell *matHeaderCellDef> GRUPO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CDGNS}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMNS">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE GRUPO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMNS}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CICLO">
+                                                                <th mat-header-cell *matHeaderCellDef> CICLO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CICLO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CDGCL">
+                                                                <th mat-header-cell *matHeaderCellDef> ACREDITADO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CDGCL}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMBRE">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE ACREDITADO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMBRE}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="FINICIO">
+                                                                <th mat-header-cell *matHeaderCellDef> INICIO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.FINICIO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="FFIN">
+                                                                <th mat-header-cell *matHeaderCellDef> FIN </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.FFIN}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="FLIQUIDA">
+                                                                <th mat-header-cell *matHeaderCellDef> FECHA LIQUIDA </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.FLIQUIDA}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CANTENTRE">
+                                                                <th mat-header-cell *matHeaderCellDef> MONTO ENTREGADO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CANTENTRE}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="TASA">
+                                                                <th mat-header-cell *matHeaderCellDef> TASA </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.TASA}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="PLAZO">
+                                                                <th mat-header-cell *matHeaderCellDef> PLAZO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.PLAZO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="SDO_CAPITAL">
+                                                                <th mat-header-cell *matHeaderCellDef> SALDO CAPITAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.SDO_CAPITAL}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="SDO_TOTAL">
+                                                                <th mat-header-cell *matHeaderCellDef> SALDO TOTAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.SDO_TOTAL}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="SDO_INT_DEV_NO_COB">
+                                                                <th mat-header-cell *matHeaderCellDef> SDO INTERES DEVENGADO NO COBRADO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.SDO_INT_DEV_NO_COB}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="SDO_INT_POR_DEV">
+                                                                <th mat-header-cell *matHeaderCellDef> SDO INTERES POR DEVENGAR </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.SDO_INT_POR_DEV}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="DIAS_MORA">
+                                                                <th mat-header-cell *matHeaderCellDef> DIAS MORA </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.DIAS_MORA}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="MORA_CAPITAL_IND">
+                                                                <th mat-header-cell *matHeaderCellDef> MORA CAPITAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.MORA_CAPITAL_IND}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="MORA_TOTAL_IND">
+                                                                <th mat-header-cell *matHeaderCellDef> MORA TOTAL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.MORA_TOTAL_IND}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMORF">
+                                                                <th mat-header-cell *matHeaderCellDef> ORG FONDEADORA </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMORF}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMLC">
+                                                                <th mat-header-cell *matHeaderCellDef> LINEA DE CREDITO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMLC}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMDISP">
+                                                                <th mat-header-cell *matHeaderCellDef> DISPOSICION </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMDISP}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMPI">
+                                                                <th mat-header-cell *matHeaderCellDef> DESTINO CREDITO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMPI}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="ESTPRONAFIM">
+                                                                <th mat-header-cell *matHeaderCellDef> ESTATUS FND </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.ESTPRONAFIM}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="RANGO_MORA">
+                                                                <th mat-header-cell *matHeaderCellDef> RANGO MORA FND </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.RANGO_MORA}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="REP_CRED_VENC">
+                                                                <th mat-header-cell *matHeaderCellDef> CONSULTA SALDO VENCIDO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.REP_CRED_VENC}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="TIPO_CART">
+                                                                <th mat-header-cell *matHeaderCellDef> TIPO CARTERA </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.TIPO_CART}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="SALDO_GL">
+                                                                <th mat-header-cell *matHeaderCellDef> SALDO GL </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.SALDO_GL}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="FREC_PAGO">
+                                                                <th mat-header-cell *matHeaderCellDef> FREC. DE PAGO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.FREC_PAGO}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="CDGDEPE">
+                                                                <th mat-header-cell *matHeaderCellDef> CODIGO DESPACHO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.CDGDEPE}} </td>
+                                                            </ng-container>
+
+                                                            <ng-container matColumnDef="NOMDEPE">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE DESPACHO </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.NOMDEPE}} </td>
+                                                            </ng-container>
+                                                        
+                                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                                            <tr mat-row
+                                                                *matRowDef="let row; columns: displayedColumns;">
+                                                            </tr>
+                                                        </table>
+                                                        <div #pagFocus>
+                                                            <mat-paginator 
+                                                                #paginator="matPaginator"
+                                                                [pageSizeOptions]="[10]"
+                                                                showFirstLastButtons
+                                                                (page)="pageChange($event)"
+                                                                aria-label="Select page of datos elements">
+                                                            </mat-paginator>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- <div class="table-responsive">
+                                                    <div class="table" style="display: block; white-space: nowrap">
+                                                        <table class="table table-hover table-bordered table-sm">
+                                                            <thead class="thead-light">
+                                                                <tr class="hover-primary">
+                                                                    <th style="width: 40px;" scope="col">TIPO PRODUCTO</th>
+                                                                    <th style="width: 40px;" scope="col">REGION</th>
+                                                                    <th style="width: 40px;" scope="col">SUCURSAL</th>
+                                                                    <th style="width: 40px;" scope="col">NOMBRE SUCURSAL</th>
+                                                                    <th style="width: 40px;" scope="col">ASESOR</th>
+                                                                    <th style="width: 40px;" scope="col">NOMBRE ASESOR</th>
+                                                                    <th style="width: 40px;" scope="col">GRUPO</th>
+                                                                    <th style="width: 40px;" scope="col">NOMBRE GRUPO</th>
+                                                                    <th style="width: 40px;" scope="col">CICLO</th>
+                                                                    <th style="width: 40px;" scope="col">ACREDITADO</th>
+                                                                    <th style="width: 40px;" scope="col">NOMBRE ACREDITADO</th>
+                                                                    <th style="width: 40px;" scope="col">INICIO</th>
+                                                                    <th style="width: 40px;" scope="col">FIN</th>
+                                                                    <th style="width: 40px;" scope="col">FECHA LIQUIDA</th>
+                                                                    <th style="width: 40px;" scope="col">MONTO ENTREGADO</th>
+                                                                    <th style="width: 40px;" scope="col">TASA</th>
+                                                                    <th style="width: 40px;" scope="col">PLAZO</th>
+                                                                    <th style="width: 40px;" scope="col">SALDO CAPITAL</th>
+                                                                    <th style="width: 40px;" scope="col">SALDO TOTAL</th>
+                                                                    <th style="width: 40px;" scope="col">SDO INTERES DEVENGADO NO COBRADO</th>
+                                                                    <th style="width: 40px;" scope="col">SDO INTERES POR DEVENGAR</th>
+                                                                    <th style="width: 40px;" scope="col">DIAS MORA</th>
+                                                                    <th style="width: 40px;" scope="col">MORA CAPITAL</th>
+                                                                    <th style="width: 40px;" scope="col">MORA TOTAL</th>
+                                                                    <th style="width: 40px;" scope="col">ORG FONDEADORA</th>
+                                                                    <th style="width: 40px;" scope="col">LINEA DE CREDITO</th>
+                                                                    <th style="width: 40px;" scope="col">DISPOSICION</th>
+                                                                    <th style="width: 40px;" scope="col">DESTINO CREDITO</th>
+                                                                    <th style="width: 40px;" scope="col">ESTATUS FND</th>
+                                                                    <th style="width: 40px;" scope="col">RANGO MORA FND</th>
+                                                                    <th style="width: 40px;" scope="col">CONSULTA SALDO VENCIDO</th>
+                                                                    <th style="width: 40px;" scope="col">TIPO CARTERA</th>
+                                                                    <th style="width: 40px;" scope="col">SALDO GL</th>
+                                                                    <th style="width: 40px;" scope="col">FREC. DE PAGO</th>
+                                                                    <th style="width: 40px;" scope="col">CODIGO DESPACHO</th>
+                                                                    <th style="width: 40px;" scope="col">NOMBRE DESPACHO</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="hover-primary" *ngFor="let item of listReporte | paginate: { itemsPerPage: 10, currentPage: htmlPagina }; let i = index" (click)="selecciona(item, i)" [ngClass]="{'table-active': vReporte  === item}">
+                                                                    <td>{{item.TIPOPROD}}</td>
+                                                                    <td>{{item.NOMRG}}</td>
+                                                                    <td>{{item.CDGCO}}</td>
+                                                                    <td>{{item.NOMCO}}</td>
+                                                                    <td>{{item.CDGOCPE}}</td>
+                                                                    <td>{{item.NOMOCPE}}</td>
+                                                                    <td>{{item.CDGNS}}</td>
+                                                                    <td>{{item.NOMNS}}</td>
+                                                                    <td>{{item.CICLO}}</td>
+                                                                    <td>{{item.CDGCL}}</td>
+                                                                    <td>{{item.NOMBRE}}</td>
+                                                                    <td>{{item.FINICIO | date: 'dd/MM/yyyy'}}</td>
+                                                                    <td>{{item.FFIN | date: 'dd/MM/yyyy'}}</td>
+                                                                    <td>{{item.FLIQUIDA | date: 'dd/MM/yyyy'}}</td>
+                                                                    <td>{{item.CANTENTRE | currency: 'MXN'}}</td>
+                                                                    <td>{{item.TASA | number}}</td>
+                                                                    <td>{{item.PLAZO | number}}</td>
+                                                                    <td>{{item.SDO_CAPITAL | currency: 'MXN'}}</td>
+                                                                    <td>{{item.SDO_TOTAL | currency: 'MXN'}}</td>
+                                                                    <td>{{item.SDO_INT_DEV_NO_COB | currency: 'MXN'}}</td>
+                                                                    <td>{{item.SDO_INT_POR_DEV | currency: 'MXN'}}</td>
+                                                                    <td>{{item.DIAS_MORA | number}}</td>
+                                                                    <td>{{item.MORA_CAPITAL_IND | currency: 'MXN'}}</td>
+                                                                    <td>{{item.MORA_TOTAL_IND | currency: 'MXN'}}</td>
+                                                                    <td>{{item.NOMORF}}</td>
+                                                                    <td>{{item.NOMLC}}</td>
+                                                                    <td>{{item.NOMDISP}}</td>
+                                                                    <td>{{item.NOMPI}}</td>
+                                                                    <td>{{item.ESTPRONAFIM}}</td>
+                                                                    <td>{{item.RANGO_MORA}}</td>
+                                                                    <td>{{item.REP_CRED_VENC | currency: 'MXN'}}</td>
+                                                                    <td>{{item.TIPO_CART}}</td>
+                                                                    <td>{{item.SALDO_GL | currency: 'MXN'}}</td>
+                                                                    <td>{{item.FREC_PAGO}}</td>
+                                                                    <td>{{item.CDGDEPE}}</td>
+                                                                    <td>{{item.NOMDEPE}}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <pagination-controls (pageChange)="htmlPagina = $event" previousLabel="Anterior" nextLabel="Siguiente"></pagination-controls>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 mt-2">
+                                            <label>{{htmlConteo | number}}  Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="card-body">
+                                            <button mat-raised-button [disabled]="!htmlDisableExcel" color="accent" class="button float-right ml-1" id="btnDescargar" (click)="descargar()">
+                                                <mat-icon>download</mat-icon> &nbsp;&nbsp;Exportar Excel
+                                            </button>
+                                            <button mat-raised-button color="accent" class="button float-right ml-1" id="btnGenerar" (click)="generar()">
+                                                Generar
+                                            </button>
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiar()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

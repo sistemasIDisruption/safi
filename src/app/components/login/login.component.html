@@ -1,0 +1,55 @@
+<div class="container-fluid">
+    <div class="row full-height-row">
+        
+        <div class="col-md-4" style="background-color: #002C76">
+            <div class="content-text-center" style="color: white;">
+                <tui-carousel [index]="index()" [draggable]="true" (indexChange)="index.set($event)" [duration]="2500">
+                    @for(item of texto(); track $index){
+                        <div *tuiItem>
+                            <span style="font-size: 24px;">{{item}}</span>
+                        </div>
+                    }
+                </tui-carousel>
+                <div class="mt-3">
+                    <tui-pagination size="s" class="pagination" [length]="texto().length" [index]="index()"
+                        (indexChange)="index.set($event)">
+                    </tui-pagination>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="content-center">
+                <mat-card>
+                    <form class="login-form" [formGroup]="vFormGroup" (ngSubmit)="login()">
+                        <div class="row">
+                            <div class="col-md-12 mt-n5">
+                                <img src="assets/images/logo.png" alt="Imagen" class="img-fluid">
+                            </div>
+                            <div class="col-md-12 mt-n5">
+                                <div class="text-center">
+                                    <mat-form-field class="input-text">
+                                        <input matInput id="usuario" placeholder="Usuario/Email" (keyup.enter)="login()" formControlName="usuario" required (change)="usuarioChangeHandler($event)" autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <mat-form-field class="input-text">
+                                        <input matInput id="password" placeholder="Contraseña" (keyup.enter)="login()" type="password" formControlName="password" required (change)="passwordChangeHandler($event)" autocomplete="off">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                        <mat-card-actions>
+                            <button class="btn-center" mat-raised-button type="submit" color="primary" [disabled]="!vFormGroup.valid">Ingresar</button>
+                        </mat-card-actions>
+                        <div class="text-align: text-right mt-2 mb-2 pr-2">
+                            <a class="fw-bolder " [routerLink]="[ '/password'] ">¿Has olvidado la contraseña?</a>
+                        </div>
+                    </form>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>
+

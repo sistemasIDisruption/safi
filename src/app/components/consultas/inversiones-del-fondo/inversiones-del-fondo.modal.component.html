@@ -1,0 +1,175 @@
+<h5 style="font-size: 14px;" mat-dialog-title>{{htmlTitulo}}</h5>
+<hr class="mt-n1"/>
+<div mat-dialog-content>
+    <div class="example-small-box mat-elevation-z4">
+        <div style="font-size: 12px;" class="row mt-1">
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Fecha de disposición</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.inicio" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Monto</mat-label>
+                        <input disabled type="text" matInput [ngModel]="_data.datos.cantentre" appCurrencyFormatter currencyCode="USD" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Denominación</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.denominacion" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Saldo Capital</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.sdo_capital" appCurrencyFormatter currencyCode="USD" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Saldo Interés</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.sdo_interes" appCurrencyFormatter currencyCode="USD" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Periodicidad de pago de interés</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.periodicidad" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Periodicidad de pago de capital</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.periodicidadcap" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Próximo pago</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.fproxpago" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Tasa de interés</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.tasaanual" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Margen de intermediación</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.margenint" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Plazo</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.plazo" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Tipo de crédito</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.tipocredito" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                <div class="d-flex justify-content-center">
+                    <mat-form-field>
+                        <mat-label style="color: gray;">Garantía</mat-label>
+                        <input disabled matInput [ngModel]="_data.datos.garantia" autocomplete="off" style="color: black;">
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mt-2">
+        <div class="card-body">
+            <h4>Tabla de amortización</h4>
+            <div class="mat-elevation-z8 m-12">
+                <div class="table-container">    
+                    <table mat-table [dataSource]="dataSource">
+
+                        <ng-container matColumnDef="nopago">
+                            <th mat-header-cell *matHeaderCellDef> NO. DE PAGO </th>
+                            <td mat-cell *matCellDef="let element"> {{element.nopago}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fecha">
+                            <th mat-header-cell *matHeaderCellDef> FECHA DE PAGO </th>
+                            <td mat-cell *matCellDef="let element"> {{element.fecha}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="cantidad">
+                            <th mat-header-cell *matHeaderCellDef> IMPORTE </th>
+                            <td mat-cell *matCellDef="let element"> {{element.cantidad | currency: 'MXN'}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="capital">
+                            <th mat-header-cell *matHeaderCellDef> CAPITAL </th>
+                            <td mat-cell *matCellDef="let element"> {{element.capital | currency: 'MXN'}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="interes">
+                            <th mat-header-cell *matHeaderCellDef> INTERÉS </th>
+                            <td mat-cell *matCellDef="let element"> {{element.interes | currency: 'MXN'}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estatus">
+                            <th mat-header-cell *matHeaderCellDef> ESTATUS </th>
+                            <td mat-cell *matCellDef="let element"> {{element.estatus}} </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row 
+                            *matRowDef="let row; columns: displayedColumns">
+                        </tr>
+                    </table>
+                    <!--<div #pagFocus>
+                        <mat-paginator 
+                            #paginator="matPaginator"
+                            [pageSizeOptions]="[10]"
+                            showFirstLastButtons>
+                        </mat-paginator>
+                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr class="mt-n1"/>
+<div mat-dialog-actions>
+    <div class="container-fluid ">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <button mat-raised-button class="button" color="warn" type="button" (click)="cancelar()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

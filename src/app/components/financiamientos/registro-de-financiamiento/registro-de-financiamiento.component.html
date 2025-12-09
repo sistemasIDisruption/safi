@@ -1,0 +1,325 @@
+<div #topElement class="contenedor">
+    <div class="container-fluid mt-3 mb-3">
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <h5 class="alert alert-info">Búsqueda de suplementos</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body mb-n4">
+                                        <div class="row">
+                                            <div class="col-12 col-md-4 col-lg-4">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="clave" class="input-group-text">CLAVE:</label>
+                                                    </div>
+                                                    <input class="form-control" id="clave" name="clave" [(ngModel)]="htmlClave" (keyup.enter)="buscarSuplemento(1)" (ngModelChange)="htmlClave = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-lg-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="alias" class="input-group-text">ALIAS:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="alias" name="alias" [(ngModel)]="htmlAlias" (keyup.enter)="buscarSuplemento(1)" (ngModelChange)="htmlAlias = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <!-- <div class="col-12 col-md-5 col-lg-5">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="acreditado" class="input-group-text">ACREDITADO:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="acreditado" name="acreditado" [(ngModel)]="htmlAcreditado" (keyup.enter)="buscarSuplemento(1)" (ngModelChange)="htmlAcreditado = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div> -->
+                                            <div class="col-12 col-md-2 col-lg-2">
+                                                <button mat-raised-button color="accent" class="button float-right" id="btnBuscar" (click)="buscarSuplemento(1)">
+                                                    <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-3">
+                                            <div class="col-12 col-md-8 col-lg-2">
+                                                <mat-form-field style="height: 70px; font-size: 12px;">
+                                                    <mat-label>Ingresa rango de fechas</mat-label>
+                                                    <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
+                                                    <input matStartDate formControlName="start" placeholder="Fecha inicio">
+                                                    <input matEndDate formControlName="end" placeholder="Fecha fin">
+                                                    </mat-date-range-input>
+                                                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                                    <mat-date-range-picker #picker></mat-date-range-picker>
+                                                
+                                                    <mat-error *ngIf="range.controls.start.hasError('matStartDateInvalid')">Fecha inicio invalida</mat-error>
+                                                    <mat-error *ngIf="range.controls.end.hasError('matEndDateInvalid')">Fecha fin invalida</mat-error>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-2">
+                                    <div class="card-body">
+                                        <div class="mat-elevation-z8 m-12">
+                                            <div class="table-container">    
+                                                <table mat-table [dataSource]="dataSourceSuplemento">
+
+                                                    <ng-container matColumnDef="clave">
+                                                        <th mat-header-cell *matHeaderCellDef> CLAVE </th>
+                                                        <td mat-cell *matCellDef="let element"> {{element.clave | uppercase}} </td>
+                                                    </ng-container>
+
+                                                    <ng-container matColumnDef="alias">
+                                                        <th mat-header-cell *matHeaderCellDef> ALIAS </th>
+                                                        <td mat-cell *matCellDef="let element"> {{element.alias | uppercase}} </td>
+                                                    </ng-container>
+
+                                                    <ng-container matColumnDef="fecha">
+                                                        <th mat-header-cell *matHeaderCellDef> FECHA</th>
+                                                        <td mat-cell *matCellDef="let element"> {{element.fecha | date: 'dd/MM/yyyy'}} </td>
+                                                    </ng-container>
+                                                
+                                                    <tr mat-header-row *matHeaderRowDef="displayedColumnsSuplemento"></tr>
+                                                    <tr mat-row 
+                                                        (click)="seleccionaSuplemento(row)"
+                                                        (dblclick)="buscarAcreditante(1)"
+                                                        [ngClass]="{'highlight': vSuplemento == row }"
+                                                        *matRowDef="let row; columns: displayedColumnsSuplemento;"
+                                                        [id]="row.clave">
+                                                    </tr>
+                                                </table>
+                                                <div #pagFocusSuplemento>
+                                                    <mat-paginator 
+                                                        #paginatorSuplemento="matPaginator"
+                                                        [pageSizeOptions]="[10]"
+                                                        showFirstLastButtons
+                                                        (page)="pageChangeSuplemento($event)">
+                                                    </mat-paginator>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <label>{{htmlConteoSuplemento}} Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiarSuplemento()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container-fluid mt-3 mb-3">
+                        <h5 class="alert alert-info">Búsqueda de acreditantes</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12 col-md-2 col-lg-2">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="idAcreditante" class="input-group-text">ID:</label>
+                                                    </div>
+                                                    <input class="form-control" type="number" id="idAcreditante" name="idAcreditante" [(ngModel)]="htmlIdAcreditante" (keyup.enter)="buscarAcreditante(1)" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="nombreAcreditante" class="input-group-text">NOMBRE:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="nombreAcreditante" name="nombreAcreditante" [(ngModel)]="htmlNombreAcreditante" (keyup.enter)="buscarAcreditante(1)" (ngModelChange)="htmlNombreAcreditante = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-4">
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnBuscarAcreditante" (click)="buscarAcreditante(1)">
+                                                    <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div #table class="mat-elevation-z8">
+                                                    <div class="table-container"> 
+                                                        <table mat-table [dataSource]="dataSourceAcreditante">
+            
+                                                            <ng-container matColumnDef="id_acreditante">
+                                                                <th mat-header-cell *matHeaderCellDef> ID </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.id_acreditante}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="nombre_completo">
+                                                                <th mat-header-cell *matHeaderCellDef> NOMBRE </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.nombre_completo}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="estatus">
+                                                                <th mat-header-cell *matHeaderCellDef> ESTATUS </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.estatus}} </td>
+                                                            </ng-container>
+                                                        
+                                                            <tr mat-header-row *matHeaderRowDef="displayedColumnsAcreditante"></tr>
+                                                            <tr mat-row 
+                                                                (click)="seleccionaAcreditante(row)"
+                                                                (dblclick)="buscarFinanciamiento(1)"
+                                                                [ngClass]="{'highlight': vAcreditante == row }"
+                                                                *matRowDef="let row; columns: displayedColumnsAcreditante;"
+                                                                [id]="row.id_acreditante">
+                                                            </tr>
+                                                        </table>
+                                                        <div #pagFocusAcreditante>
+                                                            <mat-paginator 
+                                                                #paginatorAcreditante="matPaginator"
+                                                                [pageSizeOptions]="[10]"
+                                                                showFirstLastButtons
+                                                                (page)="pageChangeAcreditante($event)"
+                                                                aria-label="Select page of acreditantes elements">
+                                                            </mat-paginator>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <label>{{htmlConteoAcreditante}} Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiarAcreditante()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container-fluid mt-3 mb-3">
+                        <h5 class="alert alert-info">Registro de financiamientos</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12 col-md-2 col-lg-2">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="idFinanciamiento" class="input-group-text">ID:</label>
+                                                    </div>
+                                                    <input class="form-control" type="number" id="idFinanciamiento" name="idFinanciamiento" [(ngModel)]="htmlIdFinanciamiento" (keyup.enter)="buscarFinanciamiento(1)" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="nombreTitular" class="input-group-text">TITULAR:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="nombreTitular" name="nombreTitular" [(ngModel)]="htmlNombreTitular" (keyup.enter)="buscarFinanciamiento(1)" (ngModelChange)="htmlNombreTitular = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-4">
+                                                <button mat-raised-button [disabled]="!htmlDisableFinanciamiento" color="accent" class="button float-right ml-1" id="btnEliminarFinanciamiento" (click)="eliminarFinanciamiento()">
+                                                    <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnNuevoFinanciamiento" (click)="abrirModalFinanciamiento(1)">
+                                                    <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" [disabled]="!htmlDisableFinanciamiento" class="button float-right ml-1" id="btnEditarFinanciamiento" (click)="abrirModalFinanciamiento(2)">
+                                                    <div class="icon-text"><mat-icon>edit</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnBuscarFinanciamiento" (click)="buscarFinanciamiento(1)">
+                                                    <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div #table class="mat-elevation-z8">
+                                                    <div class="table-container">
+                                                        <table mat-table [dataSource]="dataSourceFinanciamiento">
+            
+                                                            <ng-container matColumnDef="id_financiamiento">
+                                                                <th mat-header-cell *matHeaderCellDef> ID </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.id_financiamiento}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="nombre_completo">
+                                                                <th mat-header-cell *matHeaderCellDef> TITULAR </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.nombre_completo}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="estatus">
+                                                                <th mat-header-cell *matHeaderCellDef> ESTATUS </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.estatus}} </td>
+                                                            </ng-container>
+                                                        
+                                                            <tr mat-header-row *matHeaderRowDef="displayedColumnsFinanciamiento"></tr>
+                                                            <tr mat-row 
+                                                                (click)="seleccionaFinanciamiento(row)"
+                                                                (dblclick)="abrirModalFinanciamiento(2)"
+                                                                [ngClass]="{'highlight': vFinanciamiento == row }"
+                                                                *matRowDef="let row; columns: displayedColumnsFinanciamiento;"
+                                                                [id]="row.id_financiamiento">
+                                                            </tr>
+                                                        </table>
+                                                        <div #pagFocusFinanciamiento>
+                                                            <mat-paginator 
+                                                                #paginatorFinanciamiento="matPaginator"
+                                                                [pageSizeOptions]="[10]"
+                                                                showFirstLastButtons
+                                                                (page)="pageChangeFinanciamiento($event)">
+                                                            </mat-paginator>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <label>{{htmlConteoFinanciamiento}} Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <button mat-raised-button [disabled]="!htmlDisableExcelFinanciamiento" color="accent" class="button float-right ml-1" id="btnDescargar" (click)="descargarFinanciamiento()">
+                                                <mat-icon>download</mat-icon> &nbsp;&nbsp;Exportar Excel
+                                            </button>
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiarFinanciamiento()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

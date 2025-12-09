@@ -1,0 +1,21 @@
+.chart {
+    width: 100%;
+}
+
+::ng-deep .ngx-charts-card {
+  background-color: #d7d7d7; /* Color de fondo deseado */
+}
+
+::ng-deep .ngx-charts-card-content {
+  background-color: #ffffff; /* Color de fondo del contenido de la tarjeta */
+  border-radius: 8px; /* Bordes redondeados opcionales */
+  padding: 20px; /* Espaciado interno opcional */
+}
+
+::ng-deep .ngx-charts-legend {
+  font-size: 18px; /* Ajusta el tamaño según tus necesidades */
+}
+
+::ng-deep .ngx-charts-legend-item {
+  padding: 10px; /* Ajusta el espacio entre elementos de la leyenda */
+}

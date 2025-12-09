@@ -1,0 +1,745 @@
+<h1 style="font-size: 14px;" mat-dialog-title>{{htmlTitulo}}</h1>
+<hr class="mt-n1"/>
+<form class="example-form mt-1" [formGroup]="vFormGroup">
+    <div class="mt-n4" mat-dialog-content>
+        <mat-tab-group style="font-size: 12px;" dynamicHeight mat-stretch-tabs="false" mat-align-tabs="center">
+            <mat-tab label="ACREDITANTE">
+                <div class="example-small-box mat-elevation-z4">
+                    <div style="font-size: 12px;" class="row mt-1">
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id suplemento</mat-label>
+                                    <input  type="number" matInput required name="id_suplementoFC" formControlName="id_suplementoFC" autocomplete="off">
+                                    <mat-error class="text-error" *ngIf="vFormGroup.get('id_suplementoFC')?.touched && vFormGroup.get('id_suplementoFC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Clave suplemento</mat-label>
+                                    <input matInput maxlength="30" required name="clave_suplementoFC" formControlName="clave_suplementoFC" autocomplete="off">
+                                    <mat-error class="text-error" *ngIf="vFormGroup.get('clave_suplementoFC')?.touched && vFormGroup.get('clave_suplementoFC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id acreditante</mat-label>
+                                    <input type="number" matInput required name="id_acreditanteFC" formControlName="id_acreditanteFC" autocomplete="off">
+                                    <mat-error class="text-error" *ngIf="vFormGroup.get('id_acreditanteFC')?.touched && vFormGroup.get('id_acreditanteFC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Personalidad</mat-label>
+                                    <mat-select formControlName="personalidadFC" placeholder="Personalidad" [(value)]="idPersonalidad">
+                                        <mat-option *ngFor="let item of lPersonalidad" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Tipo Acreditante</mat-label>
+                                    <mat-select formControlName="tipoAcreditanteFC" placeholder="Tipo Acreditante" [(value)]="idTipoAcreditante">
+                                        <mat-option *ngFor="let item of lTipoAcreditante" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div *ngIf="htmlDisabledNombre" class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 1</mat-label>
+                                    <input matInput maxlength="30" name="nombre_1FC" formControlName="nombre_1FC" autocomplete="off">
+                                    <!-- <mat-error class="text-error" *ngIf="vFormGroup.get('nombre_1FC')?.touched && htmlDisabledNombre && vFormGroup.get('nombre_1FC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error> -->
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div *ngIf="htmlDisabledNombre" class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 2</mat-label>
+                                    <input matInput maxlength="30" name="nombre_2FC" formControlName="nombre_2FC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div *ngIf="htmlDisabledNombre" class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido paterno</mat-label>
+                                    <input matInput maxlength="30" name="apellido_paternoFC" formControlName="apellido_paternoFC" autocomplete="off">
+                                    <!-- <mat-error class="text-error" *ngIf="vFormGroup.get('apellido_paternoFC')?.touched && htmlDisabledNombre && vFormGroup.get('apellido_paternoFC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error> -->
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div *ngIf="htmlDisabledNombre" class="col-lg-4 col-md-4 col-sm-4 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido materno</mat-label>
+                                    <input matInput maxlength="30" name="apellido_maternoFC" formControlName="apellido_maternoFC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div *ngIf="htmlDisabledDenominacion" class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field style="width: 90%;">
+                                    <mat-label>Denomiación o Razón Social</mat-label>
+                                    <input matInput maxlength="250" name="denominacionFC" formControlName="denominacionFC" autocomplete="off">
+                                    <!-- <mat-error class="text-error" *ngIf="vFormGroup.get('denominacionFC')?.touched && htmlDisabledDenominacion && vFormGroup.get('denominacionFC')?.errors?.required">
+                                        Este campo es requerido.
+                                    </mat-error> -->
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <!-- <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center">
+                            <mat-radio-group required name="estatusFC" layout="row" aria-labelledby="group-radio" formControlName="estatusFC">
+                                <mat-radio-button class="text-radio-button ml-3" *ngFor="let estatus of vListaEstatus" [value]="estatus" color="primary">
+                                    <div style="padding-top: 10px;">{{ estatus }}</div>
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div> -->
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="DOMICILIO">
+                <div class="example-small-box mat-elevation-z4">
+                    <div style="font-size: 12px;" class="row mt-1">
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id domicilio</mat-label>
+                                    <input type="number" matInput name="id_acreditante_domicilioFC" [(ngModel)]="vAcreditanteDomicilio.id_acreditante_domicilio" formControlName="id_acreditante_domicilioFC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Tipo domicilio</mat-label>
+                                    <mat-select formControlName="tipo_domicilioFC" placeholder="Tipo domicilio" [(value)]="idTipoDomicilio">
+                                        <mat-option *ngFor="let item of lTipoDomicilio" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label>País</mat-label>
+                                    <input matInput [formControl]="controlPais" formControlName="controlPaisFC" [matAutocomplete]="autoPais">
+                                    <mat-autocomplete autoActiveFirstOption #autoPais [displayWith]="displayFnPais.bind(this)" (optionSelected)="selectPais($event)">
+                                        <mat-option *ngFor="let itemPais of lFilterPais | async" [value]="itemPais">
+                                            {{itemPais.nombre}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label>Entidad</mat-label>
+                                    <input matInput [formControl]="controlEntidad" formControlName="controlEntidadFC" [matAutocomplete]="autoEntidad">
+                                    <mat-autocomplete autoActiveFirstOption  #autoEntidad [displayWith]="displayFnEntidad.bind(this)" (optionSelected)="selectEntidad($event)">
+                                        <mat-option *ngFor="let itemEntidad of lFilterEntidad | async" [value]="itemEntidad">
+                                            {{itemEntidad.nombre}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label>Municipio</mat-label>
+                                    <input matInput [formControl]="controlMunicipio" formControlName="controlMunicipioFC" [matAutocomplete]="autoMunicipio">
+                                    <mat-autocomplete autoActiveFirstOption #autoMunicipio [displayWith]="displayFnMunicipio.bind(this)" (optionSelected)="selectMunicipio($event)">
+                                        <mat-option *ngFor="let itemMunicipio of lFilterMunicipio | async" [value]="itemMunicipio">
+                                            {{itemMunicipio.nombre}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label>Localidad</mat-label>
+                                    <input matInput [formControl]="controlLocalidad" formControlName="controlLocalidadFC" [matAutocomplete]="autoLocalidad">
+                                    <mat-autocomplete autoActiveFirstOption #autoLocalidad [displayWith]="displayFnLocalidad.bind(this)" (optionSelected)="selectLocalidad($event)">
+                                        <mat-option *ngFor="let itemLocalidad of lFilterLocalidad | async" [value]="itemLocalidad">
+                                            {{itemLocalidad.nombre}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field class="example-full-width">
+                                    <mat-label>Colonia</mat-label>
+                                    <input matInput [formControl]="controlColonia" formControlName="controlColoniaFC" [matAutocomplete]="autoColonia">
+                                    <mat-autocomplete autoActiveFirstOption #autoColonia [displayWith]="displayFnColonia.bind(this)" (optionSelected)="selectColonia($event)">
+                                        <mat-option *ngFor="let itemColonia of lFilterColonia | async" [value]="itemColonia">
+                                            {{itemColonia.nombre}}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Código Postal</mat-label>
+                                    <input matInput maxlength="5" name="codigo_postalFC" [(ngModel)]='vCodigoPostal' formControlName="codigo_postalFC" autocomplete="off" (keyup.enter)="buscarColonia()" (input)="onChangeCodigoPostal($event)">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <!-- <div class="col-lg-3 col-md-3 col-sm-3">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Estado domicilio</mat-label>
+                                    <mat-select formControlName="estado_domicilioFC" placeholder="Estado domicilio" [(value)]="idEstadoDomicilio">
+                                        <mat-option *ngFor="let item of lEstadoDomicilio" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div> -->
+                        <div class="col-lg-6 col-md-6 col-sm-6 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field style="width: 97%;">
+                                    <mat-label>Calle</mat-label>
+                                    <input matInput maxlength="50" name="domicilioCalleFC" [(ngModel)]='vAcreditanteDomicilio.calle' formControlName="domicilioCalleFC" (ngModelChange)="vAcreditanteDomicilio.calle = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>No. Exterior</mat-label>
+                                    <input matInput maxlength="10" name="domicilioNoExteriorFC" [(ngModel)]='vAcreditanteDomicilio.no_exterior' formControlName="domicilioNoExteriorFC" (ngModelChange)="vAcreditanteDomicilio.no_exterior = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>No. Interior</mat-label>
+                                    <input matInput maxlength="10" name="domicilioNoInteriorFC" [(ngModel)]='vAcreditanteDomicilio.no_interior' formControlName="domicilioNoInteriorFC" (ngModelChange)="vAcreditanteDomicilio.no_interior = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <!-- <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field style="width: 97%;">
+                                    <mat-label>Entre calles</mat-label>
+                                    <input  matInput maxlength="100" name="domicilioEntreCallesFC" [(ngModel)]='vAcreditanteDomicilio.entre_calles' formControlName="domicilioEntreCallesFC" (ngModelChange)="vAcreditanteDomicilio.entre_calles = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div> -->
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="row">
+                                <div class="col-12 col-md-12 col-lg-12">
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledDomicilio" color="accent" class="button float-right ml-1" id="btnEliminarDomicilio" (click)="bajaDomicilio()">
+                                        <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledDomicilio" color="accent" class="button float-right ml-1" id="btnGuardarDomicilio" (click)="guardarDomicilio()">
+                                        <div class="icon-text"><mat-icon>save</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledDomicilio" color="accent" class="button float-right ml-1" id="btnBajaDomicilio" (click)="limpiarDomicilio()">
+                                        <div class="icon-text"><mat-icon>cleaning_services</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button color="accent" class="button float-right ml-1" id="btnAgregarDomicilio" (click)="agregarDomicilio()">
+                                        <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="pl-3">Domicilios registrados</h6>
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                    <div class="mat-elevation-z8">
+                                        <div class="table-container">    
+                                            <table mat-table [dataSource]="dataSourceDomicilio">
+
+                                                <ng-container matColumnDef="calle">
+                                                    <th mat-header-cell *matHeaderCellDef> CALLE </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.calle | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="no_exterior">
+                                                    <th mat-header-cell *matHeaderCellDef> NO. EXTERIOR </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.no_exterior | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="no_interior">
+                                                    <th mat-header-cell *matHeaderCellDef> NO. INTERIOR </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.no_interior | uppercase}} </td>
+                                                </ng-container>
+
+                                                <!-- <ng-container matColumnDef="entre_calles">
+                                                    <th mat-header-cell *matHeaderCellDef> ENTRE CALLES </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.entre_calles | uppercase}} </td>
+                                                </ng-container> -->
+                                            
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumnsDomicilio"></tr>
+                                                <tr mat-row 
+                                                    (click)="seleccionaDomicilio(row)"
+                                                    [ngClass]="{'highlight': vAcreditanteDomicilio == row }"
+                                                    *matRowDef="let row; columns: displayedColumnsDomicilio;"
+                                                    [id]="row.id_acreditante_domicilio">
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="CONTACTOS">
+                <div class="example-small-box mat-elevation-z4">
+                    <div style="font-size: 12px;" class="row mt-1">
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id Contacto</mat-label>
+                                    <input type="number" matInput name="id_acreditante_contactoFC" [(ngModel)]="vAcreditanteContacto.id_acreditante_contacto" formControlName="id_acreditante_contactoFC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 1</mat-label>
+                                    <input matInput maxlength="30" name="contactoNombre_1FC" [(ngModel)]='vAcreditanteContacto.nombre_1' formControlName="contactoNombre_1FC" (ngModelChange)="vAcreditanteContacto.nombre_1 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 2</mat-label>
+                                    <input matInput maxlength="30" name="contactoNombre_2FC" [(ngModel)]='vAcreditanteContacto.nombre_2' formControlName="contactoNombre_2FC" (ngModelChange)="vAcreditanteContacto.nombre_2 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido paterno</mat-label>
+                                    <input matInput maxlength="30" name="contactoApellido_paternoFC" [(ngModel)]='vAcreditanteContacto.apellido_paterno' formControlName="contactoApellido_paternoFC" (ngModelChange)="vAcreditanteContacto.apellido_paterno = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido materno</mat-label>
+                                    <input matInput maxlength="30" name="contactoApellido_maternoFC" [(ngModel)]='vAcreditanteContacto.apellido_materno' formControlName="contactoApellido_maternoFC" (ngModelChange)="vAcreditanteContacto.apellido_materno = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Cargo</mat-label>
+                                    <mat-select formControlName="contactoCargoFC" placeholder="Cargo" [(value)]="idContactoCargo">
+                                        <mat-option *ngFor="let item of lContactoCargo" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Telefono 1</mat-label>
+                                    <input matInput maxlength="40" name="contactoTelefono_1FC" [(ngModel)]='vAcreditanteContacto.telefono_1' formControlName="contactoTelefono_1FC" (ngModelChange)="vAcreditanteContacto.telefono_1 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Email 1</mat-label>
+                                    <input matInput maxlength="40" name="contactoEmail_1FC" [(ngModel)]='vAcreditanteContacto.email_1' formControlName="contactoEmail_1FC" (ngModelChange)="vAcreditanteContacto.email_1 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Telefono 2</mat-label>
+                                    <input matInput maxlength="40" name="contactoTelefono_2FC" [(ngModel)]='vAcreditanteContacto.telefono_2' formControlName="contactoTelefono_2FC" (ngModelChange)="vAcreditanteContacto.telefono_2 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm- mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Email 2</mat-label>
+                                    <input matInput maxlength="40" name="contactoEmail_2FC" [(ngModel)]='vAcreditanteContacto.email_2' formControlName="contactoEmail_2FC" (ngModelChange)="vAcreditanteContacto.email_2 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="row">
+                                <div class="col-12 col-md-12 col-lg-12">
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledContacto" color="accent" class="button float-right ml-1" id="btnEliminarContacto" (click)="bajaContacto()">
+                                        <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledContacto" color="accent" class="button float-right ml-1" id="btnGuardarContacto" (click)="guardarContacto()">
+                                        <div class="icon-text"><mat-icon>save</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledContacto" color="accent" class="button float-right ml-1" id="btnBajaContacto" (click)="limpiarContacto()">
+                                        <div class="icon-text"><mat-icon>cleaning_services</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button color="accent" class="button float-right ml-1" id="btnAgregarContacto" (click)="agregarContacto()">
+                                        <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="pl-3">Contactos registrados</h6>
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="mat-elevation-z8 m-12">
+                                        <div class="table-container">    
+                                            <table mat-table [dataSource]="dataSourceContacto">
+
+                                                <ng-container matColumnDef="nombre_1">
+                                                    <th mat-header-cell *matHeaderCellDef> NOMBRE 1 </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.nombre_1 | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="nombre_2">
+                                                    <th mat-header-cell *matHeaderCellDef> NOMBRE 2 </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.nombre_2 | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="apellido_paterno">
+                                                    <th mat-header-cell *matHeaderCellDef> APELLIDO PATERNO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.apellido_paterno | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="apellido_materno">
+                                                    <th mat-header-cell *matHeaderCellDef> APELLIDO MATERNO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.apellido_materno | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="telefono_1">
+                                                    <th mat-header-cell *matHeaderCellDef> TELÉFONO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.telefono_1 | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="email_1">
+                                                    <th mat-header-cell *matHeaderCellDef> EMAIL </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.email_1 | uppercase}} </td>
+                                                </ng-container>
+                                            
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumnsContacto"></tr>
+                                                <tr mat-row 
+                                                    (click)="seleccionaContacto(row)"
+                                                    [ngClass]="{'highlight': vAcreditanteContacto == row }"
+                                                    *matRowDef="let row; columns: displayedColumnsContacto;"
+                                                    [id]="row.id_acreditante_contacto">
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="CUENTAS">
+                <div class="example-small-box mat-elevation-z4">
+                    <div style="font-size: 12px;" class="row mt-1">
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id Cuenta</mat-label>
+                                    <input type="number" matInput name="id_acreditante_cuentaFC" [(ngModel)]="vAcreditanteCuenta.id_acreditante_cuenta" formControlName="id_acreditante_cuentaFC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Banco</mat-label>
+                                    <mat-select formControlName="cuentaBancoFC" placeholder="Banco" [(value)]="idCuentaBanco">
+                                        <mat-option *ngFor="let item of lCuentaBanco" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field style="width: 97%;">
+                                    <mat-label>Beneficiario</mat-label>
+                                    <input matInput maxlength="150" name="cuentaBeneficiarioFC" [(ngModel)]='vAcreditanteCuenta.beneficiario' formControlName="cuentaBeneficiarioFC" (ngModelChange)="vAcreditanteCuenta.beneficiario = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-2 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Cuenta bancaria</mat-label>
+                                    <input matInput maxlength="20" name="cuentaCuenta_bancariaFC" [(ngModel)]='vAcreditanteCuenta.cuenta_bancaria' formControlName="cuentaCuenta_bancariaFC" (ngModelChange)="vAcreditanteCuenta.cuenta_bancaria = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Número de cuenta</mat-label>
+                                    <input matInput maxlength="20" name="cuentaNumero_cuentaFC" [(ngModel)]='vAcreditanteCuenta.numero_cuenta' formControlName="cuentaNumero_cuentaFC" (ngModelChange)="vAcreditanteCuenta.numero_cuenta = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Clabe interbancaria</mat-label>
+                                    <input matInput maxlength="20" name="cuentaClabeFC" [(ngModel)]='vAcreditanteCuenta.clabe' formControlName="cuentaClabeFC" (ngModelChange)="vAcreditanteCuenta.clabe = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="row">
+                                <div class="col-12 col-md-12 col-lg-12">
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledCuenta" color="accent" class="button float-right ml-1" id="btnEliminarCuenta" (click)="bajaCuenta()">
+                                        <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledCuenta" color="accent" class="button float-right ml-1" id="btnGuardarCuenta" (click)="guardarCuenta()">
+                                        <div class="icon-text"><mat-icon>save</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledCuenta" color="accent" class="button float-right ml-1" id="btnBajaCuenta" (click)="limpiarCuenta()">
+                                        <div class="icon-text"><mat-icon>cleaning_services</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button color="accent" class="button float-right ml-1" id="btnAgregarCuenta" (click)="agregarCuenta()">
+                                        <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="pl-3">Cuentas registradas</h6>
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="mat-elevation-z8 m-12">
+                                        <div class="table-container">    
+                                            <table mat-table [dataSource]="dataSourceCuenta">
+
+                                                <ng-container matColumnDef="beneficiario">
+                                                    <th mat-header-cell *matHeaderCellDef> BENEFICIARIO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.beneficiario | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="cuenta_bancaria">
+                                                    <th mat-header-cell *matHeaderCellDef> CUENTA BANCARIA </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.cuenta_bancaria | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="numero_cuenta">
+                                                    <th mat-header-cell *matHeaderCellDef> NÚMERO DE CUENTA </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.numero_cuenta | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="clabe">
+                                                    <th mat-header-cell *matHeaderCellDef> CLABE INTERBANCARIA </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.clabe | uppercase}} </td>
+                                                </ng-container>
+                                            
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumnsCuenta"></tr>
+                                                <tr mat-row 
+                                                    (click)="seleccionaCuenta(row)"
+                                                    [ngClass]="{'highlight': vAcreditanteCuenta == row }"
+                                                    *matRowDef="let row; columns: displayedColumnsCuenta;"
+                                                    [id]="row.id_acreditante_cuenta">
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="REPRESENTANTES">
+                <div class="example-small-box mat-elevation-z4">
+                    <div style="font-size: 12px;" class="row mt-1">
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Id Representante</mat-label>
+                                    <input type="number" matInput name="id_acreditante_representanteFC" [(ngModel)]="vAcreditanteRepresentante.id_acreditante_representante" formControlName="id_acreditante_representanteFC" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 1</mat-label>
+                                    <input matInput maxlength="30" name="representanteNombre_1FC" [(ngModel)]='vAcreditanteRepresentante.nombre_1' formControlName="representanteNombre_1FC" (ngModelChange)="vAcreditanteRepresentante.nombre_1 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre 2</mat-label>
+                                    <input matInput maxlength="30" name="representanteNombre_2FC" [(ngModel)]='vAcreditanteRepresentante.nombre_2' formControlName="representanteNombre_2FC" (ngModelChange)="vAcreditanteRepresentante.nombre_2 = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido paterno</mat-label>
+                                    <input matInput maxlength="30" name="representanteApellido_paternoFC" [(ngModel)]='vAcreditanteRepresentante.apellido_paterno' formControlName="representanteApellido_paternoFC" (ngModelChange)="vAcreditanteRepresentante.apellido_paterno = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido materno</mat-label>
+                                    <input matInput maxlength="30" name="representanteApellido_maternoFC" [(ngModel)]='vAcreditanteRepresentante.apellido_materno' formControlName="representanteApellido_maternoFC" (ngModelChange)="vAcreditanteRepresentante.apellido_materno = $event.toUpperCase()" autocomplete="off">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3 mt-n2">
+                            <div class="d-flex justify-content-center">
+                                <mat-form-field>
+                                    <mat-label>Cargo</mat-label>
+                                    <mat-select formControlName="representanteCargoFC" placeholder="Cargo" [(value)]="idRepresentanteCargo">
+                                        <mat-option *ngFor="let item of lRepresentanteCargo" [value] = "item.id_catalogo">
+                                            {{item.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="row">
+                                <div class="col-12 col-md-12 col-lg-12">
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledRepresentante" color="accent" class="button float-right ml-1" id="btnEliminarRepresentante" (click)="bajaRepresentante()">
+                                        <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledRepresentante" color="accent" class="button float-right ml-1" id="btnGuardarRepresentante" (click)="guardarRepresentante()">
+                                        <div class="icon-text"><mat-icon>save</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button [disabled]="!htmlDisabledRepresentante" color="accent" class="button float-right ml-1" id="btnBajaRepresentante" (click)="limpiarRepresentante()">
+                                        <div class="icon-text"><mat-icon>cleaning_services</mat-icon></div>
+                                    </button>
+                                    <button type="button" mat-raised-button color="accent" class="button float-right ml-1" id="btnAgregarRepresentante" (click)="agregarRepresentante()">
+                                        <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="pl-3">Representantes registrados</h6>
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="mat-elevation-z8">
+                                        <div class="table-container">    
+                                            <table mat-table [dataSource]="dataSourceRepresentante">
+
+                                                <ng-container matColumnDef="nombre_1">
+                                                    <th mat-header-cell *matHeaderCellDef> NOMBRE 1 </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.nombre_1 | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="nombre_2">
+                                                    <th mat-header-cell *matHeaderCellDef> NOMBRE 2 </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.nombre_2 | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="apellido_paterno">
+                                                    <th mat-header-cell *matHeaderCellDef> APELLIDO PATERNO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.apellido_paterno | uppercase}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="apellido_materno">
+                                                    <th mat-header-cell *matHeaderCellDef> APELLIDO MATERNO </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.apellido_materno | uppercase}} </td>
+                                                </ng-container>
+                                            
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumnsRepresentante"></tr>
+                                                <tr mat-row 
+                                                    (click)="seleccionaRepresentante(row)"
+                                                    [ngClass]="{'highlight': vAcreditanteRepresentante == row }"
+                                                    *matRowDef="let row; columns: displayedColumnsRepresentante;"
+                                                    [id]="row.id_acreditante_representante">
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <hr class="mt-n1"/>
+    <div mat-dialog-actions>
+        <div class="container-fluid ">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <button mat-raised-button class="button btn-aceptar" type="button" [disabled]="!vFormGroup.valid" (click)="enviar()">Aceptar</button>
+                    <button mat-raised-button class="button" color="warn" type="button" (click)="cancelar()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

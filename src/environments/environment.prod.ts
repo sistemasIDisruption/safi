@@ -1,0 +1,16 @@
+export const environment = {
+  production: true,
+  id_empresa : 1,
+  api_safi_login: 'http://datacredit.webredirect.org:81/api_safi_sura_login/',
+  api_safi: 'http://datacredit.webredirect.org:82/api_safi_sura/',
+  ws_catalogos_datalatam1: 'http://datacredit.webredirect.org/ws_catalogos_datalatam1/Service.asmx?wsdl',
+  ws_reportes_datalatam1: 'http://datacredit.webredirect.org/ws_reportes_datalatam1/Service.asmx?wsdl',
+  ws_reportes_data: '/ws_reportes_data/Service.asmx?wsdl',
+  rpt_generado: 'http://localhost/RptGenerado_data/Default.aspx',
+  php_service: 'http://datacredit.webredirect.org:8080/reportes_safi/',
+  dirExpedientes: 'assets/expedientes/',
+  dirReportesTrimestral: 'assets/reportesTrimestral/',
+  dirRegistroDeAcreditantes: 'assets/registroDeAcreditantes/',
+  dirRegistroDeSuplementos: 'assets/registroDeSuplementos/',
+  dirEstadosDeCuenta: 'assets/estadosDeCuenta/',
+};

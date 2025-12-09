@@ -1,0 +1,52 @@
+<h5 style="font-size: 14px;" mat-dialog-title>{{htmlTitulo}}</h5>
+<hr class="mt-n1"/>
+<div mat-dialog-content>
+    <div class="col-md-12">
+        <div class="card-body">            
+            <div class="card-group" style="width: 100%;"> 
+                <div class="col-sm-3" *ngFor="let item of lArchivo; let i = index" > 
+                    <div class="card mt-2" (mouseenter)="cambioMouse(i,true, item)" (mouseleave)="cambioMouse(i,false, item)"> 
+                        <pdf-viewer  
+                            class="card-img-top"
+                            [src]="item"
+                            [original-size]="false"
+                            style="height: 28vh;"
+                            [show-all]="false" 
+                            (after-load-complete)="afterLoadComplete($event, item.url)"
+                            [zoom-scale]="'page-width'"
+                            [show-all]="true"
+                            (page-rendered)="pageRendered($event, item.url)">
+                        </pdf-viewer> 
+                        <div *ngIf="leerMouse(i)" style="
+                            background-color: rgba(116, 116, 116, 0.8);
+                            position: absolute; 
+                            bottom: 90px; 
+                            left: 50%; 
+                            transform: translateX(-50%); 
+                            z-index: 1;">
+                            <button *ngIf="this.isButtonVisible" mat-icon-button  class="mb-2" (click)="ver(item)">
+                                <mat-icon style="color: #FFF;">fullscreen</mat-icon>
+                            </button>-
+                            <button mat-icon-button class="mb-2" (click)="descargarPDF(item);">
+                                <mat-icon style="color: #FFF;" >cloud_download</mat-icon>
+                            </button>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted"> {{item.nombre}}</small>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr class="mt-n1"/>
+<div mat-dialog-actions>
+    <div class="container-fluid ">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <button mat-raised-button class="button" color="warn" type="button" (click)="cancelar()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

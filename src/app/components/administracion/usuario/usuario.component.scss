@@ -1,0 +1,42 @@
+.mat-icon {
+  vertical-align: middle;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+}
+
+
+.icon-text {
+    display: flex;
+    align-items: center;
+}
+
+.highlight{
+  background: #bbdefb;
+}
+
+.selected-row {
+  background-color: teal !important;
+  transition: background-color 0.5s;
+}
+
+th, tr, td {
+  font-size: 12px; /* Tamaño de letra deseado */
+}
+
+.button{
+  color: white;
+  font-size: 14px;
+  line-height: 18px;
+  height: 32px;
+  width: auto;
+}
+
+.table-container {
+  width: 100%; // <!-- THIS WORKS for horizontal scrolling (all columns visibile)
+  // width: 100%; // <!-- THIS DOESNT for horizontal scrolling (no scrollbars)
+  // width: 2800px; // <!-- THIS ALSO DOESNT for horizontal scrolling (no scrollbars)
+  overflow-x: auto;
+  font-size: 12px;
+}

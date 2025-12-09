@@ -1,0 +1,12 @@
+{
+    "/ws_catalogos_data/*": {
+        "target": "http://localhost:80",
+        "secure": false,
+        "changeOrigin": true
+    },
+    "/ws_reportes_data/*": {
+        "target": "http://localhost:80",
+        "secure": false,
+        "changeOrigin": true
+    }
+}

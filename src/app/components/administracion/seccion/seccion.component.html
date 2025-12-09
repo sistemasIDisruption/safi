@@ -1,0 +1,224 @@
+<div #topElement class="contenedor">
+    <div class="container-fluid mt-3 mb-3">
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <h5 class="alert alert-info">Secciones</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12 col-md-2 col-lg-2">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="idSeccion" class="input-group-text">ID:</label>
+                                                    </div>
+                                                    <input class="form-control" type="number" id="idSeccion" name="idSeccion" [(ngModel)]="htmlIdSeccion" (keyup.enter)="buscarSeccion(1)" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="descripcionSeccion" class="input-group-text">DESCRIPCIÓN:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="descripcionSeccion" name="descripcionSeccion" [(ngModel)]="htmlDescripcionSeccion" (keyup.enter)="buscarSeccion(1)" (ngModelChange)="htmlDescripcionSeccion = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-4">
+                                                <button mat-raised-button [disabled]="!htmlDisableSeccion" color="accent" class="button float-right ml-1" id="btnEliminarSeccion" (click)="eliminarSeccion()">
+                                                    <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnNuevoSeccion" (click)="abrirModalSeccion(1)">
+                                                    <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" [disabled]="!htmlDisableSeccion" class="button float-right ml-1" id="btnEditarSeccion" (click)="abrirModalSeccion(2)">
+                                                    <div class="icon-text"><mat-icon>edit</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnBuscar" (click)="buscarSeccion(1)">
+                                                    <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="mat-elevation-z8">
+                                                    <div class="table-container">
+                                                        <table #matTblSeccion mat-table [dataSource]="dataSourceSeccion">
+            
+                                                            <ng-container matColumnDef="id_seccion">
+                                                                <th mat-header-cell *matHeaderCellDef> ID </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.id_seccion}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="descripcion">
+                                                                <th mat-header-cell *matHeaderCellDef> DESCRIPCIÓN </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.descripcion}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="estatus">
+                                                                <th mat-header-cell *matHeaderCellDef> ESTATUS </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.estatus}} </td>
+                                                            </ng-container>
+                                                        
+                                                            <tr mat-header-row *matHeaderRowDef="displayedColumnsSeccion"></tr>
+                                                            <tr mat-row
+                                                                (click)="seleccionaSeccion(row)"
+                                                                (dblclick)="abrirModalSeccion(2)"
+                                                                [ngClass]="{'highlight': vSeccion == row }"
+                                                                *matRowDef="let row; columns: displayedColumnsSeccion;"
+                                                                [id]="row.id_seccion">
+                                                            </tr>
+                                                        </table>
+                                                        <div #pagFocusSeccion>
+                                                            <mat-paginator 
+                                                                #paginatorSeccion="matPaginator"
+                                                                [pageSizeOptions]="[10]"
+                                                                showFirstLastButtons
+                                                                (page)="pageChangeSeccion($event)"
+                                                                aria-label="Select page of secciones elements">
+                                                            </mat-paginator>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <label>{{htmlConteoSeccion}} Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <button mat-raised-button [disabled]="!htmlDisableExcelSeccion" color="accent" class="button float-right ml-1" id="btnDescargar" (click)="descargarSeccion()">
+                                                <mat-icon>download</mat-icon> &nbsp;&nbsp;Exportar Excel
+                                            </button>
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiarSeccion()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container-fluid mt-3 mb-3">
+                        <h5 class="alert alert-info">Módulos</h5>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-12 col-md-2 col-lg-2">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="idModulo" class="input-group-text">ID:</label>
+                                                    </div>
+                                                    <input class="form-control" type="number" id="idModulo" name="idModulo" [(ngModel)]="htmlIdModulo" (keyup.enter)="buscarModulo(1)" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-6">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <label for="descripcionModulo" class="input-group-text">DESCRIPCIÓN:</label>
+                                                    </div>
+                                                    <input class="form-control" type="text" id="descripcionModulo" name="descripcionModulo" [(ngModel)]="htmlDescripcionModulo" (keyup.enter)="buscarModulo(1)" (ngModelChange)="htmlDescripcionModulo = $event.toUpperCase()" autocomplete="off" />
+                                                </div>
+                                            </div>
+                                            <div class="col-12 col-md-5 col-lg-4">
+                                                <button mat-raised-button [disabled]="!htmlDisableModulo" color="accent" class="button float-right ml-1" id="btnEliminarModulo" (click)="eliminarModulo()">
+                                                    <div class="icon-text"><mat-icon>delete</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" [disabled]="!htmlDisableSeccion" class="button float-right ml-1" id="btnNuevoModulo" (click)="abrirModalModulo(1)">
+                                                    <div class="icon-text"><mat-icon>add_box</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" [disabled]="!htmlDisableModulo" class="button float-right ml-1" id="btnEditarModulo" (click)="abrirModalModulo(2)">
+                                                    <div class="icon-text"><mat-icon>edit</mat-icon></div>
+                                                </button>
+                                                <button mat-raised-button color="accent" class="button float-right ml-1" id="btnBuscarModulo" (click)="buscarModulo(1)">
+                                                    <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div #table class="mat-elevation-z8">
+                                                    <div class="table-container">
+                                                        <table mat-table [dataSource]="dataSourceModulo">
+            
+                                                            <ng-container matColumnDef="id_modulo">
+                                                                <th mat-header-cell *matHeaderCellDef> ID </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.id_modulo}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="descripcion">
+                                                                <th mat-header-cell *matHeaderCellDef> DESCRIPCIÓN </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.descripcion}} </td>
+                                                            </ng-container>
+            
+                                                            <ng-container matColumnDef="estatus">
+                                                                <th mat-header-cell *matHeaderCellDef> ESTATUS </th>
+                                                                <td mat-cell *matCellDef="let element"> {{element.estatus}} </td>
+                                                            </ng-container>
+                                                        
+                                                            <tr mat-header-row *matHeaderRowDef="displayedColumnsModulo"></tr>
+                                                            <tr mat-row 
+                                                                (click)="seleccionaModulo(row)"
+                                                                (dblclick)="abrirModalModulo(2)"
+                                                                [ngClass]="{'highlight': vModulo == row }"
+                                                                *matRowDef="let row; columns: displayedColumnsModulo;"
+                                                                [id]="row.id_modulo">
+                                                            </tr>
+                                                        </table>
+                                                        <div #pagFocusModulo>
+                                                            <mat-paginator 
+                                                                #paginatorModulo="matPaginator"
+                                                                [pageSizeOptions]="[10]"
+                                                                showFirstLastButtons
+                                                                (page)="pageChangeModulo($event)"
+                                                                aria-label="Select page of modulos elements">
+                                                            </mat-paginator>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <label>{{htmlConteoModulo}} Registros encontrados</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card-body">
+                                            <button mat-raised-button [disabled]="!htmlDisableExcelModulo" color="accent" class="button float-right ml-1" id="btnDescargar" (click)="descargarModulo()">
+                                                <mat-icon>download</mat-icon> &nbsp;&nbsp;Exportar Excel
+                                            </button>
+                                            <button mat-raised-button color="accent" class="button float-right" id="btnLimpiar" (click)="limpiarModulo()">
+                                                Limpiar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

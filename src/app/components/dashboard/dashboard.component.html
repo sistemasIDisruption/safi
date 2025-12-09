@@ -1,0 +1,44 @@
+<mat-toolbar color="primary">
+    <button mat-icon-button *ngIf="sidenav.mode === 'over'" (click)="sidenav.toggle()">
+        <mat-icon *ngIf="!sidenav.opened">
+            menu
+        </mat-icon>
+        <mat-icon *ngIf="sidenav.opened">
+            close
+        </mat-icon>
+    </button>
+    <!-- <picture *ngIf="sidenav.mode === 'side'">
+        <img media='(max-width:100px)' src="assets/images/logo.png" alt="">
+    </picture> -->
+    <span class="example-spacer"></span>
+    <mat-icon>person</mat-icon>
+    <mat-label>{{vUsuario.nombre_completo}}</mat-label>
+    <mat-label>&nbsp;&nbsp;&nbsp;</mat-label>
+    <button mat-icon-button aria-label="Example icon-button with heart icon" (click)="cerrar()">
+        <div class="icon-text"><mat-icon>exit_to_app</mat-icon></div>
+    </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="example-container">
+    <mat-sidenav #sidenav="matSidenav" mode="side" opened>
+        <mat-accordion *ngFor="let item of lMenu">
+            <mat-expansion-panel style="background-color: white" (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                <mat-expansion-panel-header style="background-color: #2196f3" class="mb-1">
+                    <mat-panel-title>
+                        <a style="color:white">{{item.seccion}}</a>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-list-item *ngFor="let mod of item.modulos">
+                    <a style="color: rgb(0, 0, 0); text-decoration: none;" [routerLink]="mod.url">{{mod.modulo}}</a>
+                    <mat-divider color="primary" style="margin-bottom: 10px;"></mat-divider>
+                </mat-list-item>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <div>
+            <router-outlet></router-outlet>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>

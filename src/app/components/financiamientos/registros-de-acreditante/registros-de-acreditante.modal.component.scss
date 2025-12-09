@@ -1,0 +1,36 @@
+.text-radio-button{
+    padding-top: 10px;
+}
+
+.text-error{
+    font-size: 12px;
+}
+
+.btn-aceptar{
+    color: white;
+    background-color: rgb(40, 167, 69);
+}
+
+.highlight{
+    background: #bbdefb;
+  }
+  
+  .table-container {
+    width: 100%; // <!-- THIS WORKS for horizontal scrolling (all columns visibile)
+    // width: 100%; // <!-- THIS DOESNT for horizontal scrolling (no scrollbars)
+    // width: 2800px; // <!-- THIS ALSO DOESNT for horizontal scrolling (no scrollbars)
+    overflow-x: auto;
+    font-size: 12px;
+  }
+
+  .button{
+    color: white;
+    font-size: 14px;
+    line-height: 18px;
+    height: 32px;
+    width: auto;
+}
+
+th, tr, td {
+  font-size: 12px; /* Tamaño de letra deseado */
+}

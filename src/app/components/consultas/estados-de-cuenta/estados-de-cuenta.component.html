@@ -1,0 +1,50 @@
+<div #topElement class="contenedor">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <h5 class="alert alert-info">Estados de cuenta</h5>
+                        <div class="row" style="font-size: 14px;">
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body mb-n4">
+                                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                                            <div class="d-flex justify-content-center">
+                                                <mat-form-field>
+                                                    <mat-label>Año</mat-label>
+                                                    <mat-select placeholder="Año" [(value)]="vAnio" (selectionChange)="seleccionaAnio($event)">
+                                                        <mat-option *ngFor="let item of listAnio" [value] = "item.codigo">
+                                                            {{item.descripcion}}
+                                                        </mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-md-12 col-sm-12 mt-n2">
+                                            <div class="d-flex justify-content-center">
+                                                <mat-form-field>
+                                                    <mat-label>Mes</mat-label>
+                                                    <mat-select placeholder="Mes" [(value)]="vMes">
+                                                        <mat-option *ngFor="let item of listMes" [value] = "item.codigo">
+                                                            {{item.descripcion}}
+                                                        </mat-option>
+                                                    </mat-select>
+                                                </mat-form-field>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <button mat-raised-button color="accent" class="button float-right mt-n1 mb-3" id="btnBuscar" (click)="abrirModal()">
+                                                <div class="icon-text"><mat-icon>search</mat-icon></div>
+                                            </button>
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

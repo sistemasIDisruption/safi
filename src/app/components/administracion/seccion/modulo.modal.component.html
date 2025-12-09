@@ -1,0 +1,67 @@
+<h1 style="font-size: 14px;" mat-dialog-title>{{htmlTitulo}}</h1>
+<hr class="mt-n1 mb-n4"/>
+<form class="example-form" [formGroup]="vFormGroup" (ngSubmit)="enviar()">
+    <div mat-dialog-content>
+        <div class="example-small-box mat-elevation-z4">
+            <div style="font-size: 12px;" class="row mt-n1">
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-3">
+                    <mat-form-field>
+                        <mat-label>Id seccion</mat-label>
+                        <input [disabled]="true" type="number" matInput required name="id_seccionFC" [(ngModel)]="_data.seccion.id_seccion" formControlName="id_seccionFC" autocomplete="off">
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-n2">
+                    <mat-form-field>
+                        <mat-label>Descripción</mat-label>
+                        <input [disabled]="true" matInput maxlength="30" name="descripcionSeccionFC" [(ngModel)]='_data.seccion.descripcion' formControlName="descripcionSeccionFC" (ngModelChange)="_data.seccion.descripcion = $event.toUpperCase()" autocomplete="off">
+                        <mat-error class="text-error" *ngIf="vFormGroup.get('descripcionSeccionFC')?.touched && vFormGroup.get('descripcionSeccionFC')?.errors?.required">
+                            Este campo es requerido.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-n2">
+                    <mat-form-field>
+                        <mat-label>Id módulo</mat-label>
+                        <input [disabled]="true" type="number" matInput required name="id_moduloFC" [(ngModel)]='vModulo.id_modulo' formControlName="id_moduloFC" autocomplete="off">
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-n2">
+                    <mat-form-field>
+                        <mat-label>Descripción</mat-label>
+                        <input required matInput maxlength="30" name="descripcionModuloFC" [(ngModel)]='vModulo.descripcion' formControlName="descripcionModuloFC" (ngModelChange)="vModulo.descripcion = $event.toUpperCase()" autocomplete="off">
+                        <mat-error class="text-error" *ngIf="vFormGroup.get('descripcionModuloFC')?.touched && vFormGroup.get('descripcionModuloFC')?.errors?.required">
+                            Este campo es requerido.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center mt-n2">
+                    <mat-form-field>
+                        <mat-label>Orden</mat-label>
+                        <input type="number" required matInput maxlength="2" name="ordenModuloFC" [(ngModel)]='vModulo.orden' formControlName="ordenModuloFC" autocomplete="off">
+                        <mat-error class="text-error" *ngIf="vFormGroup.get('ordenModuloFC')?.touched && vFormGroup.get('ordenModuloFC')?.errors?.required">
+                            Este campo es requerido.
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 d-flex justify-content-center">
+                    <mat-radio-group required name="estatusFC" layout="row" aria-labelledby="group-radio" [(ngModel)]="vModulo.estatus" formControlName="estatusFC">
+                        <mat-radio-button class="text-radio-button" *ngFor="let estatus of vListaEstatus" [value]="estatus" color="primary">
+                            <div style="padding-top: 10px;">{{ estatus }}</div>
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="mt-n1"/>
+    <div mat-dialog-actions>
+        <div class="container-fluid ">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <button mat-raised-button class="button btn-aceptar" type="submit" [disabled]="!vFormGroup.valid">Aceptar</button>
+                    <button mat-raised-button color="warn" class="button" type="button" (click)="cancelar()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
